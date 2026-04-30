@@ -14,10 +14,12 @@ import {
   Facebook,
   Menu,
   X,
-  MapPin
+  MapPin,
+  Phone
 } from "lucide-react";
 
 const STORE_LOCATION_URL = "https://maps.app.goo.gl/xucjzoRFYjSK6dUF6?g_st=aw";
+const STORE_PHONES = ["0549195666", "0557113327"];
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -121,8 +123,26 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary selection:text-white">
       
+      {/* Top Contact Bar */}
+      <div className="fixed top-0 left-0 right-0 z-[60] bg-primary text-primary-foreground text-xs md:text-sm">
+        <div className="container mx-auto px-4 h-9 flex items-center justify-center md:justify-end gap-4 md:gap-6">
+          <span className="hidden md:inline font-bold opacity-90">للطلب والاستفسار:</span>
+          {STORE_PHONES.map((phone) => (
+            <a
+              key={phone}
+              href={`tel:${phone}`}
+              dir="ltr"
+              className="flex items-center gap-1.5 font-bold hover:opacity-80 transition-opacity"
+            >
+              <Phone size={14} />
+              {phone}
+            </a>
+          ))}
+        </div>
+      </div>
+
       {/* Navbar */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-white/5">
+      <nav className="fixed top-9 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-white/5">
         <div className="container mx-auto px-4 h-20 flex items-center justify-between">
           <div className="flex items-center gap-2 text-primary">
             <Dumbbell size={32} />
