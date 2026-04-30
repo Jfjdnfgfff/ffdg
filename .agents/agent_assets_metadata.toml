@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "GiPlClG-gu9acC84FTJjZ"
+uri = "file://artifacts/supplements-store/public/images/hero.png"
+type = "image"
+title = "Athlete training in dark gym"
+
+[[generated]]
+id = "IwDxHn3d2Ttino99sxuIe"
+uri = "file://artifacts/supplements-store/public/images/whey.png"
+type = "image"
+title = "Whey protein tub studio shot"
+
+[[generated]]
+id = "CERXTU6yQaf-BvvxdNLxf"
+uri = "file://artifacts/supplements-store/public/images/creatine.png"
+type = "image"
+title = "Creatine tub studio shot"
+
+[[generated]]
+id = "R5-X39iWTMMPj506UAaWn"
+uri = "file://artifacts/supplements-store/public/images/preworkout.png"
+type = "image"
+title = "Pre-workout tub studio shot"
