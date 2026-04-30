@@ -13,8 +13,11 @@ import {
   Instagram, 
   Facebook,
   Menu,
-  X
+  X,
+  MapPin
 } from "lucide-react";
+
+const STORE_LOCATION_URL = "https://maps.app.goo.gl/xucjzoRFYjSK6dUF6?g_st=aw";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -130,6 +133,15 @@ export default function LandingPage() {
           <div className="hidden md:flex items-center gap-8">
             <button onClick={() => document.getElementById("products")?.scrollIntoView({ behavior: "smooth" })} className="text-sm font-medium hover:text-primary transition-colors">المنتجات</button>
             <button onClick={() => document.getElementById("trust")?.scrollIntoView({ behavior: "smooth" })} className="text-sm font-medium hover:text-primary transition-colors">لماذا نحن</button>
+            <a
+              href={STORE_LOCATION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-sm font-medium hover:text-primary transition-colors"
+            >
+              <MapPin size={16} />
+              موقعنا
+            </a>
             <Button onClick={() => scrollToOrder()} className="font-bold text-sm h-10 px-6 rounded-none">
               اطلب الآن
             </Button>
@@ -146,6 +158,16 @@ export default function LandingPage() {
           <div className="md:hidden absolute top-20 left-0 right-0 bg-background border-b border-white/5 p-4 flex flex-col gap-4">
             <button onClick={() => { setIsMenuOpen(false); document.getElementById("products")?.scrollIntoView({ behavior: "smooth" }); }} className="text-right py-2 text-sm font-medium hover:text-primary">المنتجات</button>
             <button onClick={() => { setIsMenuOpen(false); document.getElementById("trust")?.scrollIntoView({ behavior: "smooth" }); }} className="text-right py-2 text-sm font-medium hover:text-primary">لماذا نحن</button>
+            <a
+              href={STORE_LOCATION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsMenuOpen(false)}
+              className="flex items-center gap-1.5 py-2 text-sm font-medium hover:text-primary"
+            >
+              <MapPin size={16} />
+              موقعنا على الخريطة
+            </a>
             <Button onClick={() => { setIsMenuOpen(false); scrollToOrder(); }} className="w-full font-bold">اطلب الآن</Button>
           </div>
         )}
@@ -438,7 +460,16 @@ export default function LandingPage() {
               © {new Date().getFullYear()} بيور باور للمكملات الرياضية. جميع الحقوق محفوظة.
             </p>
 
-            <div className="flex gap-4">
+            <div className="flex gap-4 items-center">
+              <a
+                href={STORE_LOCATION_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 h-10 px-4 rounded-sm bg-primary/10 border border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground transition-colors text-sm font-bold"
+              >
+                <MapPin size={16} />
+                موقعنا على الخريطة
+              </a>
               <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors">
                 <Instagram size={20} />
               </a>
