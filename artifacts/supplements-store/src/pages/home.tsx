@@ -104,12 +104,30 @@ export default function LandingPage() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    toast.success("تم تأكيد طلبك بنجاح! 🚀", {
-      description: "سيتصل بك فريقنا قريباً لتأكيد التوصيل.",
-      duration: 5000,
-    });
-    form.reset();
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    const selectedProductData = products.find(p => p.id === values.product) ?? products[0];
+    try {
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: values.name,
+          phone: values.phone,
+          wilaya: values.wilaya,
+          address: values.address,
+          productName: selectedProductData?.name ?? values.product ?? "غير محدد",
+          productId: values.product ?? "",
+        }),
+      });
+      if (!res.ok) throw new Error("Server error");
+      toast.success("تم تأكيد طلبك بنجاح!", {
+        description: "سيتصل بك فريقنا قريباً لتأكيد التوصيل.",
+        duration: 5000,
+      });
+      form.reset();
+    } catch {
+      toast.error("حدث خطأ، يرجى المحاولة مرة أخرى.");
+    }
   }
 
   const scrollToOrder = (productId?: string) => {
