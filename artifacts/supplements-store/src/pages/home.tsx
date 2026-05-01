@@ -1,14 +1,13 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { Link } from "wouter";
 import { 
   Truck, 
   Banknote, 
   ShieldCheck, 
-  ChevronDown, 
   Dumbbell, 
   Instagram, 
   Facebook,
@@ -58,40 +57,31 @@ const formSchema = z.object({
   product: z.string().optional(),
 });
 
-// --- Data ---
-const products = [
-  {
-    id: "whey",
-    name: "واي بروتين",
-    enName: "Whey Protein",
-    description: "تركيبة فائقة لبناء العضلات والتعافي السريع.",
-    usage: "مغرفة واحدة بعد التمرين مباشرة",
-    price: "7,500",
-    image: "/images/whey.png"
-  },
-  {
-    id: "creatine",
-    name: "كرياتين",
-    enName: "Creatine Monohydrate",
-    description: "لزيادة القوة والقدرة على التحمل بأقصى درجات الفعالية.",
-    usage: "5غ يومياً مع الماء",
-    price: "3,200",
-    image: "/images/creatine.png"
-  },
-  {
-    id: "preworkout",
-    name: "بري-وركاوت",
-    enName: "Pre-Workout",
-    description: "طاقة متفجرة وتركيز حديدي لتمارين تكسر كل الأرقام.",
-    usage: "مغرفة قبل التمرين بـ20 دقيقة",
-    price: "4,800",
-    image: "/images/preworkout.png"
-  }
-];
+// --- Types ---
+type ApiProduct = {
+  id: number;
+  name: string;
+  nameEn: string;
+  description: string;
+  price: number;
+  imageUrl: string;
+  inStock: boolean;
+};
 
 export default function LandingPage() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<string | undefined>();
+
+  const { data: apiProducts = [] } = useQuery<ApiProduct[]>({
+    queryKey: ["products"],
+    queryFn: async () => {
+      const res = await fetch("/api/products");
+      if (!res.ok) throw new Error("Failed to fetch products");
+      return res.json();
+    },
+  });
+
+  const products = apiProducts.filter((p) => p.inStock);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -105,7 +95,7 @@ export default function LandingPage() {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    const selectedProductData = products.find(p => p.id === values.product) ?? products[0];
+    const selectedProductData = apiProducts.find(p => String(p.id) === values.product);
     try {
       const res = await fetch("/api/orders", {
         method: "POST",
@@ -115,7 +105,7 @@ export default function LandingPage() {
           phone: values.phone,
           wilaya: values.wilaya,
           address: values.address,
-          productName: selectedProductData?.name ?? values.product ?? "غير محدد",
+          productName: selectedProductData?.name ?? "غير محدد",
           productId: values.product ?? "",
         }),
       });
@@ -329,27 +319,25 @@ export default function LandingPage() {
                   <div className="aspect-square relative overflow-hidden bg-black/40 p-8">
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10" />
                     <img 
-                      src={product.image} 
+                      src={product.imageUrl} 
                       alt={product.name} 
                       className="w-full h-full object-contain relative z-20 group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute bottom-4 right-4 z-30">
-                      <p className="font-serif text-sm text-primary tracking-widest uppercase">{product.enName}</p>
+                      <p className="font-serif text-sm text-primary tracking-widest uppercase">{product.nameEn}</p>
                       <h3 className="font-bold text-2xl text-white">{product.name}</h3>
                     </div>
                   </div>
                   <CardContent className="p-6 flex-grow">
                     <p className="text-muted-foreground mb-4 font-medium leading-relaxed">{product.description}</p>
-                    <div className="bg-white/5 p-3 rounded-sm border border-white/5 mb-4">
-                      <p className="text-xs text-muted-foreground mb-1">الاستخدام:</p>
-                      <p className="text-sm font-semibold">{product.usage}</p>
-                    </div>
-                    <p className="text-3xl font-serif text-primary mt-auto">{product.price} <span className="text-lg text-muted-foreground font-sans">دج</span></p>
+                    <p className="text-3xl font-serif text-primary mt-auto">
+                      {product.price.toLocaleString("ar-DZ")} <span className="text-lg text-muted-foreground font-sans">دج</span>
+                    </p>
                   </CardContent>
                   <CardFooter className="p-6 pt-0 mt-auto">
                     <Button 
                       className="w-full rounded-none font-bold h-12" 
-                      onClick={() => scrollToOrder(product.id)}
+                      onClick={() => scrollToOrder(String(product.id))}
                     >
                       اطلب الآن
                     </Button>
@@ -396,8 +384,8 @@ export default function LandingPage() {
                             </FormControl>
                             <SelectContent className="bg-card border-white/10 rounded-none">
                               {products.map((p) => (
-                                <SelectItem key={p.id} value={p.id} className="focus:bg-primary/20">
-                                  {p.name} - {p.price} دج
+                                <SelectItem key={p.id} value={String(p.id)} className="focus:bg-primary/20">
+                                  {p.name} - {p.price.toLocaleString("ar-DZ")} دج
                                 </SelectItem>
                               ))}
                             </SelectContent>
