@@ -29,3 +29,9 @@ id = "-NPr2x6t6ybo2unFGL_3q"
 uri = "file://full_source_export.txt"
 type = "text"
 title = "الكود الكامل للمشروع - Compléments Alimentaires à Rouiba"
+
+[[outputs]]
+id = "nSnpd1-ekVfioK8Yri7TX"
+uri = "file://store_index.zip"
+type = "unspecified"
+title = "index.html صفحة المتجر كاملة (ملف واحد)"

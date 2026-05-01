@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compléments Alimentaires à Rouiba - مكملات غذائية رياضية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #f97316;
+      --orange-dark: #ea6c0a;
+      --orange-light: #fed7aa;
+      --bg: #0a0a0a;
+      --card: #141414;
+      --card2: #1a1a1a;
+      --border: rgba(255,255,255,0.08);
+      --text: #ffffff;
+      --text-muted: #9ca3af;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      direction: rtl;
+      overflow-x: hidden;
+    }
+
+    /* ========== CONTACT BAR ========== */
+    .contact-bar {
+      background: var(--orange);
+      padding: 8px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .contact-bar a {
+      color: #000;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .contact-bar a:hover { text-decoration: underline; }
+    .contact-bar .phones { display: flex; gap: 20px; flex-wrap: wrap; }
+    .contact-bar .label { font-size: 14px; font-weight: 700; color: #000; }
+
+    /* ========== NAVBAR ========== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-icon { font-size: 22px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--orange); }
+    .btn-nav {
+      background: var(--orange);
+      color: #000;
+      font-weight: 800;
+      font-size: 14px;
+      font-family: 'Cairo', sans-serif;
+      padding: 8px 20px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-nav:hover { background: var(--orange-dark); }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      transition: all 0.3s;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 64px;
+      right: 0; left: 0;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 99;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+
+    /* ========== HERO ========== */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 60px 60px 60px 24px;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to left, rgba(10,10,10,0.85) 40%, rgba(10,10,10,0.4) 100%),
+                  url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600&q=80') center/cover no-repeat;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      text-align: right;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(249,115,22,0.15);
+      border: 1px solid rgba(249,115,22,0.4);
+      color: var(--orange);
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: 1px;
+    }
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 80px);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--orange); }
+    .hero p {
+      font-size: 17px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 36px;
+      max-width: 480px;
+    }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--orange);
+      color: #000;
+      font-weight: 800;
+      font-size: 16px;
+      font-family: 'Cairo', sans-serif;
+      padding: 14px 32px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--orange-dark); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 16px;
+      font-family: 'Cairo', sans-serif;
+      padding: 14px 32px;
+      border: 2px solid rgba(255,255,255,0.3);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-2px); }
+
+    /* ========== SECTION COMMON ========== */
+    section { padding: 80px 24px; }
+    .section-label {
+      color: var(--orange);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+    .section-title span { color: var(--orange); }
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 550px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* ========== PRODUCTS ========== */
+    #products { background: var(--card); }
+    .products-header { text-align: center; margin-bottom: 48px; }
+    .products-header .section-sub { margin: 0 auto; }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .product-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+      cursor: pointer;
+    }
+    .product-card:hover { transform: translateY(-6px); border-color: rgba(249,115,22,0.5); }
+    .product-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      background: var(--card2);
+    }
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .product-card:hover .product-img-wrap img { transform: scale(1.05); }
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--orange);
+      color: #000;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+    }
+    .product-body { padding: 20px; }
+    .product-name {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .product-desc {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .product-price {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--orange);
+    }
+    .product-price span { font-size: 14px; font-weight: 600; color: var(--text-muted); }
+    .btn-order-now {
+      background: var(--orange);
+      color: #000;
+      font-weight: 800;
+      font-size: 14px;
+      font-family: 'Cairo', sans-serif;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-order-now:hover { background: var(--orange-dark); }
+
+    /* ========== TRUST BADGES ========== */
+    #trust { background: var(--bg); }
+    .trust-header { text-align: center; margin-bottom: 48px; }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .trust-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+      transition: border-color 0.3s;
+    }
+    .trust-card:hover { border-color: rgba(249,115,22,0.5); }
+    .trust-icon {
+      width: 56px; height: 56px;
+      background: rgba(249,115,22,0.1);
+      border: 1px solid rgba(249,115,22,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 24px;
+    }
+    .trust-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .trust-card p { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+
+    /* ========== ORDER FORM ========== */
+    #order { background: var(--card); }
+    .order-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .order-info { padding-top: 16px; }
+    .order-info ul { list-style: none; margin-top: 28px; display: flex; flex-direction: column; gap: 16px; }
+    .order-info ul li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .order-info ul li .dot {
+      width: 8px; height: 8px;
+      background: var(--orange);
+      border-radius: 50%;
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+    .form-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 36px;
+    }
+    .form-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .form-sub {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      padding: 11px 14px;
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 12px center;
+      padding-left: 36px;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--orange);
+    }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-group input::placeholder,
+    .form-group select::placeholder,
+    .form-group textarea::placeholder { color: var(--text-muted); }
+    .form-group select option { background: var(--card); color: var(--text); }
+    .form-error { color: #f87171; font-size: 12px; margin-top: 4px; display: none; }
+    .form-group.has-error input,
+    .form-group.has-error select,
+    .form-group.has-error textarea { border-color: #f87171; }
+    .form-group.has-error .form-error { display: block; }
+    .btn-submit {
+      width: 100%;
+      background: var(--orange);
+      color: #000;
+      font-weight: 800;
+      font-size: 17px;
+      font-family: 'Cairo', sans-serif;
+      padding: 15px;
+      border: none;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-submit:hover { background: var(--orange-dark); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+    .form-note { color: var(--text-muted); font-size: 12px; text-align: center; margin-top: 12px; }
+
+    /* Success message */
+    .success-box {
+      display: none;
+      background: rgba(34,197,94,0.1);
+      border: 1px solid rgba(34,197,94,0.3);
+      padding: 20px;
+      text-align: center;
+      margin-top: 16px;
+    }
+    .success-box .check { font-size: 36px; margin-bottom: 8px; }
+    .success-box h3 { font-size: 18px; font-weight: 800; color: #4ade80; margin-bottom: 6px; }
+    .success-box p { color: var(--text-muted); font-size: 14px; }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: #050505;
+      border-top: 1px solid var(--border);
+      padding: 48px 24px 24px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-brand .logo { margin-bottom: 12px; }
+    .footer-brand p { color: var(--text-muted); font-size: 14px; line-height: 1.7; }
+    .footer-col h4 { font-size: 14px; font-weight: 800; margin-bottom: 16px; color: var(--orange); letter-spacing: 1px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a,
+    .footer-col ul li span {
+      color: var(--text-muted);
+      font-size: 14px;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--orange); }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p { color: var(--text-muted); font-size: 13px; }
+    .social-links { display: flex; gap: 12px; }
+    .social-link {
+      width: 36px; height: 36px;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 16px;
+      transition: border-color 0.2s, color 0.2s;
+      color: var(--text-muted);
+    }
+    .social-link:hover { border-color: var(--orange); color: var(--orange); }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero { padding: 40px 20px; justify-content: center; text-align: center; }
+      .hero-content { text-align: center; }
+      .hero p { margin: 0 auto 28px; }
+      .hero-btns { justify-content: center; }
+      .order-inner { grid-template-columns: 1fr; gap: 32px; }
+      .order-info { display: none; }
+      .form-card { padding: 24px 20px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+      .contact-bar { justify-content: center; flex-direction: column; align-items: center; text-align: center; }
+    }
+
+    /* ========== SCROLL ANIMATION ========== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- CONTACT BAR -->
+  <div class="contact-bar">
+    <span class="label">📞 للطلب والاستفسار</span>
+    <div class="phones">
+      <a href="tel:0549195666">📱 0549195666</a>
+      <a href="tel:0557113327">📱 0557113327</a>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">
+      <span class="logo-icon">🏋️</span>
+      Compléments Alimentaires à Rouiba
+    </div>
+    <div class="nav-links">
+      <a href="#products">المنتجات</a>
+      <a href="#trust">لماذا نحن</a>
+      <a href="https://maps.app.goo.gl/xucjzoRFYjSK6dUF6?g_st=aw" target="_blank">📍 موقعنا</a>
+      <button class="btn-nav" onclick="scrollToOrder()">اطلب الآن</button>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#products" onclick="closeMenu()">المنتجات</a>
+    <a href="#trust" onclick="closeMenu()">لماذا نحن</a>
+    <a href="https://maps.app.goo.gl/xucjzoRFYjSK6dUF6?g_st=aw" target="_blank">📍 موقعنا</a>
+    <a href="#order" onclick="closeMenu()" style="color:var(--orange);">اطلب الآن</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content fade-up">
+      <div class="hero-badge">🏆 الأفضل في الجزائر</div>
+      <h1>أطلق العنان<br/><span>لقوتك الحقيقية</span></h1>
+      <p>مكملات رياضية فاخرة مصممة للرياضيين الجادين. جودة لا تقبل المساومة، نتائج لا يمكن إنكارها.</p>
+      <div class="hero-btns">
+        <a class="btn-primary" href="#order">أريد الطلب الآن</a>
+        <a class="btn-outline" href="#products">اكتشف المنتجات</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="container">
+      <div class="products-header fade-up">
+        <div class="section-label">⚡ منتجاتنا</div>
+        <h2 class="section-title">مكملات <span>احترافية</span></h2>
+        <p class="section-sub">اخترنا لك أفضل المنتجات العالمية بأسعار تناسب السوق الجزائري</p>
+      </div>
+      <div class="products-grid" id="productsGrid">
+        <!-- Products injected by JS -->
+        <div style="text-align:center; color:var(--text-muted); padding:40px; grid-column:1/-1;">جاري تحميل المنتجات...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BADGES -->
+  <section id="trust">
+    <div class="container">
+      <div class="trust-header fade-up">
+        <div class="section-label">✅ لماذا نحن</div>
+        <h2 class="section-title">ثق بنا <span>لنتائج حقيقية</span></h2>
+        <p class="section-sub">نلتزم بتقديم أفضل تجربة تسوق لكل رياضي جزائري</p>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-card fade-up">
+          <div class="trust-icon">🚚</div>
+          <h3>توصيل لكل الولايات</h3>
+          <p>نوصل لجميع ولايات الجزائر الـ58 عبر خدمة توصيل سريعة وموثوقة</p>
+        </div>
+        <div class="trust-card fade-up">
+          <div class="trust-icon">💳</div>
+          <h3>الدفع عند الاستلام</h3>
+          <p>ادفع فقط عند استلام طلبك. لا مخاطر، لا دفع مسبق</p>
+        </div>
+        <div class="trust-card fade-up">
+          <div class="trust-icon">🛡️</div>
+          <h3>منتجات أصلية 100%</h3>
+          <p>جميع منتجاتنا أصلية ومعتمدة. نضمن جودة كل منتج تطلبه</p>
+        </div>
+        <div class="trust-card fade-up">
+          <div class="trust-icon">⚡</div>
+          <h3>خدمة عملاء سريعة</h3>
+          <p>فريقنا متاح لمساعدتك والإجابة على استفساراتك في أقرب وقت</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER FORM -->
+  <section id="order">
+    <div class="container">
+      <div class="order-inner">
+        <div class="order-info fade-up">
+          <div class="section-label">📦 اطلب الآن</div>
+          <h2 class="section-title">أطلب مباشرة <span>من منزلك</span></h2>
+          <p class="section-sub">أكمل النموذج وسيتصل بك فريقنا لتأكيد الطلب والتوصيل إلى بابك</p>
+          <ul>
+            <li><div class="dot"></div><span>توصيل خلال 3-5 أيام عمل لجميع الولايات</span></li>
+            <li><div class="dot"></div><span>الدفع عند الاستلام — لا مخاطر</span></li>
+            <li><div class="dot"></div><span>سيتصل بك فريقنا لتأكيد تفاصيل الطلب</span></li>
+            <li><div class="dot"></div><span>منتجات أصلية مضمونة 100%</span></li>
+            <li><div class="dot"></div><span>خدمة عملاء على الرقمين: 0549195666 / 0557113327</span></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="form-card fade-up">
+            <div class="form-title">📝 تفاصيل طلبك</div>
+            <div class="form-sub">يرجى تعبئة جميع الحقول — سنتصل بك لتأكيد الطلب</div>
+
+            <form id="orderForm" onsubmit="handleSubmit(event)">
+              <div class="form-group" id="grp-name">
+                <label for="inp-name">الاسم الكامل *</label>
+                <input type="text" id="inp-name" placeholder="أدخل اسمك الكامل" />
+                <div class="form-error" id="err-name">الرجاء إدخال اسمك الكامل</div>
+              </div>
+
+              <div class="form-group" id="grp-phone">
+                <label for="inp-phone">رقم الهاتف *</label>
+                <input type="tel" id="inp-phone" placeholder="مثال: 0550123456" />
+                <div class="form-error" id="err-phone">الرجاء إدخال رقم هاتف صحيح (10 أرقام)</div>
+              </div>
+
+              <div class="form-group" id="grp-wilaya">
+                <label for="inp-wilaya">الولاية *</label>
+                <select id="inp-wilaya">
+                  <option value="">اختر ولايتك...</option>
+                </select>
+                <div class="form-error" id="err-wilaya">الرجاء اختيار ولايتك</div>
+              </div>
+
+              <div class="form-group" id="grp-product">
+                <label for="inp-product">المنتج *</label>
+                <select id="inp-product">
+                  <option value="">اختر المنتج الذي تريده...</option>
+                </select>
+                <div class="form-error" id="err-product">الرجاء اختيار المنتج</div>
+              </div>
+
+              <div class="form-group" id="grp-address">
+                <label for="inp-address">العنوان التفصيلي *</label>
+                <textarea id="inp-address" placeholder="الحي، الشارع، رقم البناية..."></textarea>
+                <div class="form-error" id="err-address">الرجاء إدخال عنوانك التفصيلي</div>
+              </div>
+
+              <button type="submit" class="btn-submit" id="submitBtn">
+                <span id="submitText">🛒 تأكيد الطلب</span>
+              </button>
+              <p class="form-note">بإرسال الطلب توافق على التواصل معك لتأكيد التوصيل</p>
+            </form>
+
+            <div class="success-box" id="successBox">
+              <div class="check">✅</div>
+              <h3>تم تأكيد طلبك بنجاح!</h3>
+              <p>سيتصل بك فريقنا قريباً على رقم هاتفك لتأكيد التوصيل.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">🏋️ Compléments Alimentaires à Rouiba</div>
+        <p style="margin-top:12px;">مكملات غذائية رياضية عالية الجودة للرياضيين الجزائريين. التزامنا هو تقديم منتجات أصلية بأسعار منافسة مع توصيل لكل ولايات الجزائر.</p>
+      </div>
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#products">المنتجات</a></li>
+          <li><a href="#trust">لماذا نحن</a></li>
+          <li><a href="#order">اطلب الآن</a></li>
+          <li><a href="https://maps.app.goo.gl/xucjzoRFYjSK6dUF6?g_st=aw" target="_blank">موقعنا</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>تواصل معنا</h4>
+        <ul>
+          <li><a href="tel:0549195666">📱 0549195666</a></li>
+          <li><a href="tel:0557113327">📱 0557113327</a></li>
+          <li><a href="https://www.facebook.com/share/1KTFBn2dV7/" target="_blank">📘 Facebook</a></li>
+          <li><a href="https://maps.app.goo.gl/xucjzoRFYjSK6dUF6?g_st=aw" target="_blank">📍 موقعنا على الخريطة</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Compléments Alimentaires à Rouiba. جميع الحقوق محفوظة.</p>
+      <div class="social-links">
+        <a class="social-link" href="https://www.facebook.com/share/1KTFBn2dV7/" target="_blank" title="Facebook">f</a>
+        <a class="social-link" href="https://maps.app.goo.gl/xucjzoRFYjSK6dUF6?g_st=aw" target="_blank" title="Maps">📍</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ========== DATA ==========
+    const WILAYAS = [
+      "1-أدرار","2-الشلف","3-الأغواط","4-أم البواقي","5-باتنة",
+      "6-بجاية","7-بسكرة","8-بشار","9-البليدة","10-البويرة",
+      "11-تمنراست","12-تبسة","13-تلمسان","14-تيارت","15-تيزي وزو",
+      "16-الجزائر","17-الجلفة","18-جيجل","19-سطيف","20-سعيدة",
+      "21-سكيكدة","22-سيدي بلعباس","23-عنابة","24-قالمة","25-قسنطينة",
+      "26-المدية","27-مستغانم","28-المسيلة","29-معسكر","30-ورقلة",
+      "31-وهران","32-البيض","33-إليزي","34-برج بوعريريج","35-بومرداس",
+      "36-الطارف","37-تندوف","38-تيسمسيلت","39-الوادي","40-خنشلة",
+      "41-سوق أهراس","42-تيبازة","43-ميلة","44-عين الدفلى","45-النعامة",
+      "46-عين تموشنت","47-غرداية","48-غليزان","49-تيميمون","50-برج باجي مختار",
+      "51-أولاد جلال","52-بني عباس","53-عين صالح","54-عين قزام","55-تقرت",
+      "56-جانت","57-المغير","58-المنيعة"
+    ];
+
+    // API base — change this to your deployed domain if needed
+    const API_BASE = "";
+
+    let apiProducts = [];
+
+    // ========== INIT ==========
+    document.addEventListener("DOMContentLoaded", () => {
+      fillWilayas();
+      loadProducts();
+      observeFadeUps();
+    });
+
+    function fillWilayas() {
+      const sel = document.getElementById("inp-wilaya");
+      WILAYAS.forEach(w => {
+        const opt = document.createElement("option");
+        opt.value = w;
+        opt.textContent = w;
+        sel.appendChild(opt);
+      });
+    }
+
+    // ========== LOAD PRODUCTS FROM API ==========
+    async function loadProducts() {
+      try {
+        const res = await fetch(API_BASE + "/api/products");
+        if (!res.ok) throw new Error("API error");
+        const data = await res.json();
+        apiProducts = data.filter(p => p.inStock);
+        renderProducts(apiProducts);
+        fillProductSelect(apiProducts);
+      } catch (e) {
+        // fallback static products if API unreachable
+        console.warn("API unreachable, using static fallback");
+        apiProducts = [
+          { id: 1, name: "كرياتين", nameEn: "Whey Protein", description: "يساعد على بناء العضلات وتسريع التعافي بعد التمرين.", price: 1000, imageUrl: "/images/whey-protein.png", inStock: true },
+          { id: 2, name: "كرياتين مونوهيدرات", nameEn: "Creatine Monohydrate", description: "يزيد من القوة والقدرة على التحمل خلال التمارين الشديدة.", price: 3200, imageUrl: "/images/creatine.png", inStock: true },
+          { id: 3, name: "بري-وركاوت", nameEn: "Pre-Workout", description: "يمنحك طاقة وتركيزاً استثنائياً قبل التمرين.", price: 4800, imageUrl: "/images/pre-workout.png", inStock: true }
+        ];
+        renderProducts(apiProducts);
+        fillProductSelect(apiProducts);
+      }
+    }
+
+    function renderProducts(products) {
+      const grid = document.getElementById("productsGrid");
+      if (!products.length) {
+        grid.innerHTML = '<p style="color:var(--text-muted);text-align:center;grid-column:1/-1;padding:40px;">لا توجد منتجات متاحة حالياً</p>';
+        return;
+      }
+      grid.innerHTML = products.map(p => `
+        <div class="product-card fade-up" onclick="scrollToOrder('${p.id}')">
+          <div class="product-img-wrap">
+            <img src="${p.imageUrl}" alt="${p.name}" loading="lazy"
+              onerror="this.src='https://via.placeholder.com/400x300/141414/f97316?text=${encodeURIComponent(p.nameEn)}'" />
+            <div class="product-badge">متوفر</div>
+          </div>
+          <div class="product-body">
+            <div class="product-name">${p.name}</div>
+            <div class="product-desc">${p.description}</div>
+            <div class="product-footer">
+              <div class="product-price">${Number(p.price).toLocaleString("ar-DZ")} <span>دج</span></div>
+              <button class="btn-order-now" onclick="event.stopPropagation(); scrollToOrder('${p.id}')">اطلب الآن</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+      observeFadeUps();
+    }
+
+    function fillProductSelect(products) {
+      const sel = document.getElementById("inp-product");
+      products.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = String(p.id);
+        opt.textContent = `${p.name} - ${Number(p.price).toLocaleString("ar-DZ")} دج`;
+        sel.appendChild(opt);
+      });
+    }
+
+    // ========== NAVIGATION ==========
+    function scrollToOrder(productId) {
+      document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+      if (productId) {
+        setTimeout(() => {
+          const sel = document.getElementById("inp-product");
+          sel.value = String(productId);
+        }, 400);
+      }
+    }
+
+    function toggleMenu() {
+      const menu = document.getElementById("mobileMenu");
+      menu.classList.toggle("open");
+    }
+
+    function closeMenu() {
+      document.getElementById("mobileMenu").classList.remove("open");
+    }
+
+    // ========== FORM VALIDATION & SUBMIT ==========
+    function validate() {
+      let valid = true;
+
+      const fields = [
+        { id: "name", check: v => v.trim().length >= 3, err: "err-name", grp: "grp-name" },
+        { id: "phone", check: v => /^(05|06|07)\d{8}$/.test(v.trim()), err: "err-phone", grp: "grp-phone" },
+        { id: "wilaya", check: v => v !== "", err: "err-wilaya", grp: "grp-wilaya" },
+        { id: "product", check: v => v !== "", err: "err-product", grp: "grp-product" },
+        { id: "address", check: v => v.trim().length >= 5, err: "err-address", grp: "grp-address" },
+      ];
+
+      fields.forEach(f => {
+        const el = document.getElementById("inp-" + f.id);
+        const grp = document.getElementById(f.grp);
+        if (!f.check(el.value)) {
+          grp.classList.add("has-error");
+          valid = false;
+        } else {
+          grp.classList.remove("has-error");
+        }
+      });
+
+      return valid;
+    }
+
+    async function handleSubmit(e) {
+      e.preventDefault();
+      if (!validate()) return;
+
+      const btn = document.getElementById("submitBtn");
+      const txt = document.getElementById("submitText");
+      btn.disabled = true;
+      txt.textContent = "⏳ جاري الإرسال...";
+
+      const productId = document.getElementById("inp-product").value;
+      const product = apiProducts.find(p => String(p.id) === productId);
+
+      const payload = {
+        fullName: document.getElementById("inp-name").value.trim(),
+        phone: document.getElementById("inp-phone").value.trim(),
+        wilaya: document.getElementById("inp-wilaya").value,
+        address: document.getElementById("inp-address").value.trim(),
+        productName: product ? product.name : "غير محدد",
+        productId: productId,
+      };
+
+      try {
+        const res = await fetch(API_BASE + "/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+
+        if (!res.ok) throw new Error("Server error");
+
+        document.getElementById("orderForm").style.display = "none";
+        document.getElementById("successBox").style.display = "block";
+      } catch (err) {
+        alert("حدث خطأ أثناء إرسال الطلب. يرجى المحاولة مجدداً أو التواصل معنا مباشرة.");
+        btn.disabled = false;
+        txt.textContent = "🛒 تأكيد الطلب";
+      }
+    }
+
+    // ========== SCROLL ANIMATIONS ==========
+    function observeFadeUps() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll(".fade-up:not(.visible)").forEach(el => observer.observe(el));
+    }
+  </script>
+</body>
+</html>
