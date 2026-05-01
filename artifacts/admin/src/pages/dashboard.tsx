@@ -4,14 +4,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Package, ShoppingCart, Clock, CheckCircle, PackageCheck, Truck, XCircle } from "lucide-react";
 import { format } from "date-fns";
 import { Badge } from "@/components/ui/badge";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
-const STATUS_MAP: Record<string, { label: string; color: string; icon: any }> = {
-  pending: { label: "قيد الانتظار", color: "bg-yellow-100 text-yellow-800 hover:bg-yellow-100", icon: Clock },
-  confirmed: { label: "تم التأكيد", color: "bg-blue-100 text-blue-800 hover:bg-blue-100", icon: CheckCircle },
-  shipped: { label: "تم الشحن", color: "bg-purple-100 text-purple-800 hover:bg-purple-100", icon: Truck },
-  delivered: { label: "تم التوصيل", color: "bg-green-100 text-green-800 hover:bg-green-100", icon: PackageCheck },
-  cancelled: { label: "ملغي", color: "bg-red-100 text-red-800 hover:bg-red-100", icon: XCircle },
+const STATUS_MAP: Record<string, { label: string; color: string; icon: React.ElementType }> = {
+  pending:   { label: "قيد الانتظار", color: "bg-yellow-100 text-yellow-800", icon: Clock },
+  confirmed: { label: "تم التأكيد",   color: "bg-blue-100 text-blue-800",   icon: CheckCircle },
+  shipped:   { label: "تم الشحن",     color: "bg-purple-100 text-purple-800", icon: Truck },
+  delivered: { label: "تم التوصيل",  color: "bg-green-100 text-green-800",  icon: PackageCheck },
+  cancelled: { label: "ملغي",          color: "bg-red-100 text-red-800",     icon: XCircle },
 };
 
 export default function Dashboard() {
@@ -25,114 +24,74 @@ export default function Dashboard() {
     queryFn: () => fetchApi("/orders"),
   });
 
-  const totalProducts = products?.length || 0;
-  const totalOrders = orders?.length || 0;
-  const pendingOrders = orders?.filter((o: any) => o.status === "pending").length || 0;
-  const confirmedOrders = orders?.filter((o: any) => o.status === "confirmed").length || 0;
+  const totalProducts   = products?.length ?? 0;
+  const totalOrders     = orders?.length ?? 0;
+  const pendingOrders   = orders?.filter((o: any) => o.status === "pending").length ?? 0;
+  const confirmedOrders = orders?.filter((o: any) => o.status === "confirmed").length ?? 0;
 
-  const recentOrders = orders?.slice(0, 5) || [];
+  const recentOrders = (orders ?? []).slice(0, 5);
+
+  const stats = [
+    { label: "إجمالي المنتجات",      value: totalProducts,   icon: Package,      color: "text-foreground" },
+    { label: "إجمالي الطلبات",       value: totalOrders,      icon: ShoppingCart, color: "text-foreground" },
+    { label: "طلبات قيد الانتظار",  value: pendingOrders,    icon: Clock,        color: "text-yellow-600" },
+    { label: "طلبات مؤكدة",          value: confirmedOrders,  icon: CheckCircle,  color: "text-blue-600"   },
+  ];
 
   return (
-    <div className="space-y-8" dir="rtl">
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold tracking-tight">لوحة القيادة</h1>
+    <div className="space-y-6" dir="rtl">
+      <h1 className="text-2xl md:text-3xl font-bold tracking-tight">لوحة القيادة</h1>
+
+      {/* Stats — 2 columns on mobile, 4 on desktop */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+        {stats.map(({ label, value, icon: Icon, color }) => (
+          <Card key={label}>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 p-4">
+              <CardTitle className="text-xs md:text-sm font-medium leading-tight">{label}</CardTitle>
+              <Icon className={`h-4 w-4 shrink-0 ${color}`} />
+            </CardHeader>
+            <CardContent className="p-4 pt-0">
+              <div className={`text-2xl font-bold ${color}`}>{value}</div>
+            </CardContent>
+          </Card>
+        ))}
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">إجمالي المنتجات</CardTitle>
-            <Package className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{totalProducts}</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">إجمالي الطلبات</CardTitle>
-            <ShoppingCart className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{totalOrders}</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">طلبات قيد الانتظار</CardTitle>
-            <Clock className="h-4 w-4 text-yellow-600" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-yellow-600">{pendingOrders}</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">طلبات مؤكدة</CardTitle>
-            <CheckCircle className="h-4 w-4 text-blue-600" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-blue-600">{confirmedOrders}</div>
-          </CardContent>
-        </Card>
-      </div>
-
-      <div className="grid gap-4 grid-cols-1">
-        <Card>
-          <CardHeader>
-            <CardTitle>أحدث الطلبات</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="rounded-md border text-right">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead className="text-right">العميل</TableHead>
-                    <TableHead className="text-right">الولاية</TableHead>
-                    <TableHead className="text-right">المنتج</TableHead>
-                    <TableHead className="text-right">الحالة</TableHead>
-                    <TableHead className="text-right">التاريخ</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {recentOrders.length === 0 ? (
-                    <TableRow>
-                      <TableCell colSpan={5} className="text-center h-24 text-muted-foreground">
-                        لا توجد طلبات بعد
-                      </TableCell>
-                    </TableRow>
-                  ) : (
-                    recentOrders.map((order: any) => {
-                      const status = STATUS_MAP[order.status || "pending"];
-                      const StatusIcon = status?.icon || Clock;
-                      const productStr = Array.isArray(order.items) 
-                        ? order.items.map((i: any) => `${i.product?.name} (${i.quantity})`).join(', ')
-                        : "N/A";
-                        
-                      return (
-                        <TableRow key={order.id}>
-                          <TableCell className="font-medium">{order.customerName}</TableCell>
-                          <TableCell>{order.wilaya}</TableCell>
-                          <TableCell className="max-w-[200px] truncate" title={productStr}>{productStr}</TableCell>
-                          <TableCell>
-                            <Badge className={`gap-1 flex items-center w-fit ${status?.color || ""}`} variant="outline">
-                              <StatusIcon className="w-3 h-3" />
-                              {status?.label || order.status}
-                            </Badge>
-                          </TableCell>
-                          <TableCell>
-                            {order.createdAt ? format(new Date(order.createdAt), "yyyy/MM/dd") : "-"}
-                          </TableCell>
-                        </TableRow>
-                      );
-                    })
-                  )}
-                </TableBody>
-              </Table>
+      {/* Recent Orders */}
+      <Card>
+        <CardHeader className="p-4 md:p-6">
+          <CardTitle className="text-base md:text-lg">أحدث الطلبات</CardTitle>
+        </CardHeader>
+        <CardContent className="p-0">
+          {recentOrders.length === 0 ? (
+            <p className="text-center text-muted-foreground py-12 text-sm">لا توجد طلبات بعد</p>
+          ) : (
+            <div className="divide-y">
+              {recentOrders.map((order: any) => {
+                const st = STATUS_MAP[order.status] ?? STATUS_MAP["pending"];
+                const StatusIcon = st.icon;
+                return (
+                  <div key={order.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 md:px-6 py-3">
+                    <div className="min-w-0">
+                      <p className="font-medium text-sm truncate">{order.fullName}</p>
+                      <p className="text-xs text-muted-foreground">{order.wilaya} · {order.productName}</p>
+                    </div>
+                    <div className="flex items-center gap-3 shrink-0">
+                      <Badge className={`gap-1 flex items-center text-xs ${st.color}`} variant="outline">
+                        <StatusIcon className="w-3 h-3" />
+                        {st.label}
+                      </Badge>
+                      <span className="text-xs text-muted-foreground whitespace-nowrap">
+                        {order.createdAt ? format(new Date(order.createdAt), "MM/dd") : "-"}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-          </CardContent>
-        </Card>
-      </div>
+          )}
+        </CardContent>
+      </Card>
     </div>
   );
 }
