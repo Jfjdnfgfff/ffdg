@@ -1,5 +1,4 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "GiPlClG-gu9acC84FTJjZ"
@@ -24,3 +23,9 @@ id = "R5-X39iWTMMPj506UAaWn"
 uri = "file://artifacts/supplements-store/public/images/preworkout.png"
 type = "image"
 title = "Pre-workout tub studio shot"
+
+[[outputs]]
+id = "-NPr2x6t6ybo2unFGL_3q"
+uri = "file://full_source_export.txt"
+type = "text"
+title = "الكود الكامل للمشروع - Compléments Alimentaires à Rouiba"
