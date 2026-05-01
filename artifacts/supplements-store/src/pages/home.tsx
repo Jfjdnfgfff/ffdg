@@ -146,7 +146,7 @@ export default function LandingPage() {
         <div className="container mx-auto px-4 h-20 flex items-center justify-between">
           <div className="flex items-center gap-2 text-primary">
             <Dumbbell size={32} />
-            <span className="font-serif text-2xl tracking-wide uppercase pt-1 text-white">Pure Power</span>
+            <span className="font-serif text-xl tracking-wide pt-1 text-white">Compléments Alimentaires à Rouiba</span>
           </div>
 
           {/* Desktop Nav */}
@@ -473,7 +473,7 @@ export default function LandingPage() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-2 text-primary">
               <Dumbbell size={24} />
-              <span className="font-serif text-xl tracking-wide uppercase pt-1 text-white">Pure Power</span>
+              <span className="font-serif text-lg tracking-wide pt-1 text-white">Compléments Alimentaires à Rouiba</span>
             </div>
             
             <p className="text-muted-foreground text-sm">
